@@ -1,7 +1,9 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PetroCalc — Engineering toolkit</title><link rel="stylesheet" href="./style.css"><script defer src="./calc.js"></script><script defer src="./app.js"></script></head>
+<title>PetroCalc — Engineering toolkit</title><style>:root{color-scheme:dark;--bg:#0a1520;--panel:#101f2d;--border:#2a4050;--text:#e6eef5;--sub:#9eafbc;--accent:#50dcc3;--orange:#eab36e}*{box-sizing:border-box}body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.55}header{max-width:1200px;margin:auto;padding:24px 36px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}.brand{display:flex;gap:12px;align-items:center}.brand strong{font-size:23px;letter-spacing:-.7px}.brand small{display:block;font-size:9px;letter-spacing:.18em;color:var(--sub)}.logo{background:var(--accent);color:#08221f;font-size:26px;font-weight:900;padding:5px 13px;border-radius:9px}.pill{border:1px solid var(--border);border-radius:99px;padding:6px 13px;color:var(--accent);font-size:12px}main{max-width:1200px;margin:auto;padding:32px 36px}.hero{padding:14px 0 35px}.eyebrow{font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.13em}h1{font-size:clamp(36px,6vw,63px);letter-spacing:-.055em;line-height:1.1;margin:12px 0 16px}h2{font-size:29px;line-height:1.2;letter-spacing:-.035em;margin:10px 0}p{color:var(--sub);max-width:670px;margin:0 0 24px}.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px}.tabs button{padding:13px 10px;text-align:left;border:1px solid var(--border);background:#112331;color:var(--sub);border-radius:8px;font-size:12px;cursor:pointer}.tabs button span{display:block;font-size:14px;font-weight:650;color:var(--text)}.tabs button[aria-selected=true]{border-color:var(--accent);background:#173c3b;color:var(--accent)}.panel{display:grid;grid-template-columns:1fr 1fr;background:var(--panel);border:1px solid var(--border);border-radius:16px;overflow:hidden;min-height:410px}.panel[hidden]{display:none}.input,.output{padding:30px}.output{background:#0c1a26;border-left:1px solid var(--border)}form{display:grid;gap:14px}label{display:grid;gap:6px;font-weight:600;font-size:13px}input,select{width:100%;padding:10px 12px;border-radius:7px;background:#091722;border:1px solid #3a5061;color:var(--text);font:inherit}button{font:inherit}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.primary{margin-top:6px;border:0;padding:11px 16px;background:var(--accent);color:#062725;border-radius:8px;font-weight:750;cursor:pointer}.secondary{margin-top:12px;border:1px solid var(--border);background:transparent;border-radius:8px;color:var(--accent);padding:9px 14px;cursor:pointer}.secondary:disabled{opacity:.4}.results{margin:18px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:#141f2c;padding:14px;border:1px solid var(--border);border-radius:9px;overflow-wrap:anywhere}.metric span{display:block;font-size:12px;color:var(--sub)}.metric strong{font-size:clamp(20px,3vw,27px);font-variant-numeric:tabular-nums;color:var(--accent)}.formula{margin-top:18px;padding:15px 16px;background:#122431;border-left:3px solid var(--orange);font-size:13px;color:var(--sub)}.formula b{color:#f2d8b1}.error{grid-column:1/-1;color:#ffc3aa}#plot svg{width:100%;height:auto;display:block;margin:0 0 10px}footer{color:var(--sub);font-size:12px;display:flex;justify-content:space-between;gap:15px;padding:24px 0}@media(max-width:760px){header,main{padding:19px}.tabs{grid-template-columns:repeat(2,1fr)}.panel{grid-template-columns:1fr}.output{border-left:0;border-top:1px solid var(--border)}.input,.output{padding:20px}footer{display:block}.hero{padding-bottom:20px}}
+footer a{color:var(--accent)}
+</style></head>
 <body>
 <header><div class="brand"><span class="logo">P</span><div><strong>PetroCalc</strong><small>ENGINEERING TOOLKIT</small></div></div><span class="pill">v0.1 · Live demo</span></header>
 <main><section class="hero"><div class="eyebrow">PETROLEUM ENGINEERING / STUDENT LAB</div><h1>From formula to insight.</h1><p>Explore fluid mechanics, drilling fluid rheology, hydrostatic pressure and unit conversions. Every calculation has explicit units and shows its assumptions. All calculations run in your browser; no data is sent to a server.</p></section>
@@ -21,4 +23,161 @@
 <section id="units" class="panel" hidden><div class="input"><div class="eyebrow">04 / UNITS</div><h2>Engineering conversions</h2><p>Convert within seven measurement categories.</p><form data-route="convert"><label>Category<select id="category"></select></label><label>Value<input name="value" type="number" value="10" step="any" required></label><label>From<select name="from_unit"></select></label><label>To<select name="to_unit"></select></label><button class="primary">Convert</button></form></div><div class="output"><div class="eyebrow">RESULTS</div><div class="results" aria-live="polite"></div><div class="formula">Oilfield volumes use US liquid gallons and 42-US-gallon barrels. Incompatible dimensions cannot be converted.</div></div></section>
 <section id="chart" class="panel" hidden><div class="input"><div class="eyebrow">05 / ENGINEERING DATA</div><h2>Pressure-depth profile</h2><p>Visualize the relationship between true vertical depth and hydrostatic pressure.</p><form data-route="profile"><label>Density (kg/m³)<input name="density_kg_m3" type="number" value="1200" min="0" step="any" required></label><label>Maximum TVD (m)<input name="tvd_m" type="number" value="2000" min="0" step="any" required></label><button class="primary">Plot profile</button></form><button class="secondary" id="download" disabled>Download CSV</button></div><div class="output"><div class="eyebrow">PRESSURE PROFILE</div><div class="results" aria-live="polite"></div><div id="plot"></div><div class="formula">Computed educational data, not field measurements. Constant density and gravity produce a linear curve.</div></div></section>
 <footer><span>PetroCalc / MIT License · <a href="https://github.com/Hobosan/PetroCalc">Source on GitHub</a></span><span>For learning only. Not approved for field engineering decisions.</span></footer>
-</main></body></html>
+</main><script>
+/* PetroCalc browser calculations — MIT; educational use only. */
+"use strict";
+const PetroCalc = (() => {
+const G = 9.80665;
+const PSI_PA = 6894.757293168;
+const UNITS = {
+  "length": {
+    "m": 1,
+    "ft": 0.3048,
+    "in": 0.0254,
+    "mm": 0.001
+  },
+  "pressure": {
+    "Pa": 1,
+    "kPa": 1000,
+    "MPa": 1000000.0,
+    "psi": 6894.757293168,
+    "bar": 100000.0
+  },
+  "density": {
+    "kg/m³": 1,
+    "g/cm³": 1000,
+    "ppg": 119.82642731689663
+  },
+  "viscosity": {
+    "Pa·s": 1,
+    "cP": 0.001,
+    "mPa·s": 0.001
+  },
+  "flow": {
+    "m³/s": 1,
+    "L/s": 0.001,
+    "L/min": 1.6666666666666667e-05,
+    "gpm": 6.30901964e-05,
+    "bbl/d": 1.8401307283333336e-06
+  },
+  "volume": {
+    "m³": 1,
+    "L": 0.001,
+    "US gal": 0.003785411784,
+    "bbl": 0.158987294928
+  },
+  "velocity": {
+    "m/s": 1,
+    "ft/s": 0.3048
+  }
+};
+function number(name, value, min, strict=false) {
+  if (typeof value === "boolean" || value === null || (typeof value==="string" && !value.trim())) throw new Error(name+" must be a number");
+  const v=Number(value);
+  if(!Number.isFinite(v)) throw new Error(name+" must be finite");
+  if(min!==undefined && (v<min || strict && v===min)) throw new Error(name+" must be "+(strict?"greater than ":"at least ")+min);
+  return v;
+}
+function valid(result) {
+  if(typeof result==="number" && !Number.isFinite(result)) throw new Error("Result exceeds the supported numeric range");
+  if(result!==null && typeof result==="object") Object.values(result).forEach(valid);
+  return result;
+}
+function hydrostatic({density_kg_m3,tvd_m}){
+  const rho=number("Density",density_kg_m3,0,true),depth=number("True vertical depth",tvd_m,0);
+  const pressure=rho*G*depth;
+  return {pressure_pa:pressure,pressure_kpa:pressure/1000,pressure_psi:pressure/PSI_PA,gradient_kpa_m:rho*G/1000,gradient_psi_ft:rho*G*0.3048/PSI_PA};
+}
+function reynolds({density_kg_m3,viscosity_cp,diameter_m,flow_m3_s}){
+  const rho=number("Density",density_kg_m3,0,true),mu=number("Dynamic viscosity",viscosity_cp,0,true)*0.001,d=number("Internal diameter",diameter_m,0,true),q=number("Volumetric flow rate",flow_m3_s,0);
+  const area=Math.PI*d*d/4,velocity=q/area,re=rho*velocity*d/mu;
+  const regime=q===0?"No flow":re<2300?"Laminar":re<4000?"Transitional":"Turbulent";
+  return {area_m2:area,velocity_m_s:velocity,reynolds:re,regime};
+}
+function mud({reading_600,reading_300}){
+  const r600=number("600 rpm reading",reading_600,0),r300=number("300 rpm reading",reading_300,0),pv=r600-r300,yp=r300-pv;
+  if(pv<0||yp<0)throw new Error("Readings imply negative PV or YP; verify measurements and model applicability");
+  return {plastic_viscosity_cp:pv,yield_point_lb_100ft2:yp,apparent_viscosity_cp:r600/2,yield_point_pa:yp*0.4788025898};
+}
+function convert({value,from_unit,to_unit}){
+  const v=number("Value",value);
+  for(const units of Object.values(UNITS)){
+    if(Object.prototype.hasOwnProperty.call(units,from_unit)&&Object.prototype.hasOwnProperty.call(units,to_unit))return v*units[from_unit]/units[to_unit];
+  }
+  throw new Error("Choose two units from the same measurement category");
+}
+function profile({density_kg_m3,tvd_m,steps=20}){
+  const rho=number("Density",density_kg_m3,0,true),depth=number("True vertical depth",tvd_m,0);
+  if(!Number.isInteger(steps)||steps<1||steps>1000)throw new Error("Steps must be an integer between 1 and 1000");
+  return Array.from({length:steps+1},(_,i)=>({depth_m:depth*i/steps,pressure_kpa:hydrostatic({density_kg_m3:rho,tvd_m:depth*i/steps}).pressure_kpa}));
+}
+const routes={hydrostatic,reynolds,mud,convert,profile};
+return Object.freeze({units:UNITS, calculate(route,data){if(!Object.prototype.hasOwnProperty.call(routes,route))throw new Error("Unknown calculation");return valid(routes[route](data));}});
+})();
+if(typeof module!=="undefined"&&module.exports) module.exports=PetroCalc;
+
+</script><script>
+"use strict";
+const labels = {
+  area_m2: "Pipe area (m²)", velocity_m_s: "Velocity (m/s)", reynolds: "Reynolds number", regime: "Flow regime",
+  plastic_viscosity_cp: "Plastic viscosity (cP)", yield_point_lb_100ft2: "Yield point (lb/100 ft²)",
+  apparent_viscosity_cp: "Apparent viscosity (cP)", yield_point_pa: "Yield point (Pa)",
+  pressure_pa: "Pressure (Pa)", pressure_kpa: "Pressure (kPa)", pressure_psi: "Pressure (psi)",
+  gradient_kpa_m: "Gradient (kPa/m)", gradient_psi_ft: "Gradient (psi/ft)"
+};
+const format = value => typeof value === "number" ? new Intl.NumberFormat("en", {maximumSignificantDigits: 7}).format(value) : value;
+let profile = [];
+const metric = (label, value) => {
+  const div = document.createElement("div"); div.className = "metric";
+  const span = document.createElement("span"); span.textContent = label;
+  const strong = document.createElement("strong"); strong.textContent = format(value);
+  div.append(span, strong); return div;
+};
+const selectors = [...document.querySelectorAll(".tabs button")];
+selectors.forEach(button => button.addEventListener("click", () => {
+  selectors.forEach(b => { b.setAttribute("aria-selected", String(b === button)); document.getElementById(b.dataset.tab).hidden = b !== button; });
+}));
+function showPlot(points) {
+  const w=420,h=295,left=72,right=16,top=13,bottom=45;
+  const maxX=Math.max(points.at(-1).depth_m,1),maxY=Math.max(points.at(-1).pressure_kpa,1);
+  const x=d=>left+d/maxX*(w-left-right), y=p=>h-bottom-p/maxY*(h-top-bottom);
+  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox",`0 0 ${w} ${h}`);svg.setAttribute("role","img");svg.setAttribute("aria-label","Chart of computed hydrostatic pressure against depth");
+  function add(tag,attrs,text) {let el=document.createElementNS(svg.namespaceURI,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));if(text!==undefined)el.textContent=text;svg.append(el);}
+  for(let i=0;i<=4;i++){let X=x(maxX*i/4),Y=y(maxY*i/4);
+    add("line",{x1:left,x2:w-right,y1:Y,y2:Y,stroke:"#29404e"});
+    add("text",{x:left-8,y:Y+4,fill:"#a9b8c5","text-anchor":"end","font-size":10},format(maxY*i/4));
+    add("text",{x:X,y:h-bottom+18,fill:"#a9b8c5","text-anchor":"middle","font-size":10},format(maxX*i/4));
+  }
+  add("path",{d:`M${left} ${top} V${h-bottom} H${w-right}`,stroke:"#9eafbc",fill:"none"});
+  add("polyline",{points:points.map(p=>`${x(p.depth_m)},${y(p.pressure_kpa)}`).join(" "),stroke:"#50dcc3","stroke-width":3,fill:"none"});
+  add("text",{x:w/2+20,y:h-5,fill:"#c9d5df","text-anchor":"middle","font-size":12},"True vertical depth (m)");
+  add("text",{x:12,y:h/2,fill:"#c9d5df",transform:`rotate(-90 12 ${h/2})`,"text-anchor":"middle","font-size":12},"Gauge pressure (kPa)");
+  document.getElementById("plot").replaceChildren(svg);
+}
+async function calculate(form) {
+  const panel=form.closest(".panel"), output=panel.querySelector(".results"), route=form.dataset.route;
+  output.replaceChildren();
+  if(route==="profile"){document.getElementById("plot").replaceChildren();document.getElementById("download").disabled=true;}
+  const data=Object.fromEntries([...new FormData(form)].map(([key,value])=>[key,form.elements[key].type==="number"?Number(value):value]));
+  try {
+    const result=PetroCalc.calculate(route,data);
+    if(route==="profile"){
+      profile=result;showPlot(result);output.append(metric("Maximum pressure (kPa)",result.at(-1).pressure_kpa),metric("Computed points",result.length));document.getElementById("download").disabled=false;
+    } else if(route==="convert"){output.append(metric("Converted value ("+data.to_unit+")",result));}
+    else Object.entries(result).forEach(([key,value])=>output.append(metric(labels[key]||key,value)));
+  } catch(err){const p=document.createElement("p");p.className="error";p.textContent=err.message;output.append(p);}
+}
+document.querySelectorAll("form").forEach(form=>form.addEventListener("submit",event=>{event.preventDefault();calculate(form);}));
+document.getElementById("download").addEventListener("click",()=>{const csv="depth_m,pressure_kpa\n"+profile.map(p=>p.depth_m+","+p.pressure_kpa).join("\n")+"\n";const url=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));const a=document.createElement("a");a.href=url;a.download="petrocalc-pressure-profile.csv";a.click();URL.revokeObjectURL(url);});
+(async()=>{
+  const category=document.getElementById("category"),form=category.closest("form");
+  try{
+    const units=Object.fromEntries(Object.entries(PetroCalc.units).map(([key,items])=>[key,Object.keys(items)]));
+    Object.keys(units).forEach(key=>category.add(new Option(key[0].toUpperCase()+key.slice(1),key)));
+    function update(){const list=units[category.value];for(const name of ["from_unit","to_unit"]){const select=form.elements[name];select.replaceChildren(...list.map(unit=>new Option(unit,unit)));}form.elements.to_unit.selectedIndex=1;}
+    category.value="density";update();form.elements.from_unit.value="ppg";form.elements.to_unit.value="kg/m³";category.addEventListener("change",update);
+    document.querySelectorAll("form").forEach(calculate);
+  }catch(err){form.closest(".panel").querySelector(".results").textContent="Unable to load unit categories.";}
+})();
+
+</script></body></html>
