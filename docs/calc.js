@@ -1,5 +1,6 @@
 /* PetroCalc browser calculations — MIT; educational use only. */
 "use strict";
+const PetroCalc = (() => {
 const G = 9.80665;
 const PSI_PA = 6894.757293168;
 const UNITS = {
@@ -85,5 +86,6 @@ function profile({density_kg_m3,tvd_m,steps=20}){
   return Array.from({length:steps+1},(_,i)=>({depth_m:depth*i/steps,pressure_kpa:hydrostatic({density_kg_m3:rho,tvd_m:depth*i/steps}).pressure_kpa}));
 }
 const routes={hydrostatic,reynolds,mud,convert,profile};
-const PetroCalc=Object.freeze({units:UNITS, calculate(route,data){if(!Object.prototype.hasOwnProperty.call(routes,route))throw new Error("Unknown calculation");return valid(routes[route](data));}});
+return Object.freeze({units:UNITS, calculate(route,data){if(!Object.prototype.hasOwnProperty.call(routes,route))throw new Error("Unknown calculation");return valid(routes[route](data));}});
+})();
 if(typeof module!=="undefined"&&module.exports) module.exports=PetroCalc;
