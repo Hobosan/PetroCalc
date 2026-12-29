@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "petrocalc-edu"
+version = "0.1.0"
+description = "Educational petroleum engineering calculations and visualization"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+petrocalc = "petrocalc.__main__:main"
+
+[tool.setuptools.package-data]
+petrocalc = ["web/*.html", "web/*.css", "web/*.js"]
